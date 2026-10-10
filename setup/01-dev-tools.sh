@@ -48,4 +48,8 @@ brew_install "gnu-tar" || true
 log_info "Claude Code をインストール中..."
 brew_cask_install "claude-code" || true
 
+# Orca - AI coding agent orchestrator (https://www.onorca.dev)
+log_info "Orca をインストール中..."
+brew_cask_install "stablyai/orca/orca" || true
+
 log_success "開発ツールのインストールが完了しました"
