@@ -205,7 +205,7 @@ readonly COLOR_RESET='\033[0m'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-export GOROOT="$(brew --prefix go)/libexec"
+export GOROOT="/opt/homebrew/opt/go/libexec"
 
 [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
 export PATH="$HOME/bin:$PATH"
