@@ -14,6 +14,7 @@ keymap("n", "<C-s>", ":w<CR>", opts) -- Save file (VSCode-like)
 keymap("i", "<C-s>", "<Esc>:w<CR>a", opts) -- Save in insert mode
 keymap("n", "<leader>q", ":q<CR>", opts) -- Quit
 keymap("n", "<leader>Q", ":qa!<CR>", opts) -- Quit all without saving
+keymap("n", "<leader>?", ":Help<CR>", { desc = "Show keymap help" })
 
 -- Window navigation (VSCode-like Ctrl+W alternatives)
 keymap("n", "<C-h>", "<C-w>h", opts) -- Left window

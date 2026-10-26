@@ -18,6 +18,7 @@ require("lazy").setup({
     -- Import plugins from lua/plugins/
     { import = "plugins" },
   },
+  rocks = { enabled = false },
   checker = {
     enabled = true,
     notify = false,
