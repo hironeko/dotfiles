@@ -574,6 +574,12 @@ aws-sso-quick-login() {
             return 0
         fi
 
+        if [[ -n "$AWS_SESSION_TOKEN" ]] || [[ -n "$AWS_ACCESS_KEY_ID" ]]; then
+            _log info "MFA/temporary credentials are active in this shell; leaving them in place."
+            _log info "SSO login complete. Run 'awss' when you want to switch to an SSO role."
+            return 0
+        fi
+
         if _confirm "Switch role/profile now?"; then
             echo
             aws-sso-switch "$sso_session_name"
@@ -944,6 +950,7 @@ aws-role-menu() {
     local menu_options=(
         "⚡ SSO Quick Switch (Recommended)"
         "🔐 SSO Login Only"
+        "🔒 IAM Login (MFA)"
         "🔄 Switch Role (Config-based)"
         "👤 Show Current Identity (whoami)"
         "📋 List Available Roles"
@@ -979,6 +986,13 @@ aws-role-menu() {
                 ;;
             "🔐 SSO Login Only")
                 aws-sso-quick-login
+                ;;
+            "🔒 IAM Login (MFA)")
+                mfa_session
+                if [[ $? -eq 0 ]]; then
+                    echo
+                    aws-whoami
+                fi
                 ;;
             "🔄 Switch Role (Config-based)")
                 aws-switch-role
@@ -1055,6 +1069,7 @@ Available Commands:
 
 Aliases:
   awss    - aws-sso-switch (★ Most useful!)
+  awsi    - mfa_session (IAM/MFA login)
   awssl   - aws-sso-quick-login
   awsr    - aws-switch-role
   awsc    - aws-clear-role
@@ -1065,6 +1080,19 @@ Aliases:
 Quick Start (SSO):
   # Step 1: SSO login and switch role (all in one!)
   awss
+
+  # Step 2: Check current identity
+  awsw
+
+  # Step 3: Use AWS CLI
+  aws s3 ls
+
+  # Step 4: Clear when done
+  awsc
+
+Quick Start (IAM/MFA):
+  # Step 1: IAM login via MFA
+  awsi
 
   # Step 2: Check current identity
   awsw
@@ -1143,6 +1171,7 @@ alias awsd='aws-discover-roles'
 alias awsds='aws-discover-sso-roles'
 alias awsac='aws-auto-config-roles'
 alias awss='aws-sso-switch'  # SSO Quick Switch - これが一番使うやつ！
+alias awsi='mfa_session'  # IAM (MFA) Quick Login - awssと対になるIAMログイン
 alias awssl='aws-sso-quick-login'
 
 # =============================================================================

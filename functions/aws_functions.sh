@@ -110,7 +110,6 @@ load_config() {
     
     if [[ -f "$config_file" ]]; then
         source "$config_file"
-        _aws_log success "Configuration loaded from: $config_file"
     else
         _aws_log warning "Configuration file not found: $config_file"
         _aws_log info "Using default values. Run 'aws-helper-init' to create a config file."
@@ -875,11 +874,9 @@ EOF
 
 # Define convenient aliases
 alias awsh='aws_helper_menu'
-alias awsm='aws_helper_menu'
 alias ec2='ec2_connect'
 alias rds='rds_forward'
 alias ecs='ecs_exec'
-alias awsl='aws_sso_login'
 
 # =============================================================================
 # Initialization
